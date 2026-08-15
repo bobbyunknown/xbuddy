@@ -1,0 +1,15 @@
+[xray]
+address = "127.0.0.1:10085"
+
+[xray.tls]
+enabled = false
+cert = ""
+key = ""
+ca = ""
+
+[database]
+path = "~/.xbuddy/xbuddy.db"
+
+[log]
+level = "info"
+file = "~/.xbuddy/xbuddy.log"

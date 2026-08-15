@@ -1,0 +1,14 @@
+services:
+  xray:
+    image: ghcr.io/xtls/xray-core:latest
+    container_name: xray-test
+    restart: unless-stopped
+    ports:
+      - "10085:10085"   # Commander gRPC API
+      - "443:443"       # VLESS
+      - "10086:10086"   # VMess
+      - "8443:8443"     # Trojan (TLS)
+    volumes:
+      - ./configs/xray.json:/etc/xray/config.json:ro
+      - ./configs/certs:/etc/xray/certs:ro
+    command: ["run", "-c", "/etc/xray/config.json"]

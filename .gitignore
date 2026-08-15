@@ -1,0 +1,8 @@
+/bin/
+*.db
+*.log
+/temp/
+/tests/*
+!/tests/e2e/
+!/tests/e2e/**
+/configs/certs/
